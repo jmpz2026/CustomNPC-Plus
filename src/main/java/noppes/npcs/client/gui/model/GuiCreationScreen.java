@@ -198,7 +198,39 @@ public class GuiCreationScreen extends GuiModelInterface implements ICustomScrol
             addButton(new GuiNpcButton(201, guiLeft + 80, y + i * 22, 50, 20, new String[]{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16"}, breed));
         }
 
+        // Modelos de los mods Dbr con variantes (dbr.machitos.core.modelo.VariantesModelo), por reflexion
+        // para no depender de DbrCore: la variante va al extra con la clave DbrVariante.
+        String[] variantes = variantesDbr(entity);
+        if (variantes != null && variantes.length > 0) {
+            int actual = 0;
+            String v = playerdata.extra.hasKey(DBR_VARIANTE) ? playerdata.extra.getString(DBR_VARIANTE) : varianteDbr(entity);
+            for (int k = 0; k < variantes.length; k++) if (variantes[k].equals(v)) actual = k;
+            i++;
+            addLabel(new GuiNpcLabel(202, "Variante", guiLeft, y + 5 + i * 22, 0xFFFFFF));
+            addButton(new GuiNpcButton(202, guiLeft + 80, y + i * 22, 90, 20, variantes, actual));
+        }
+
         GeckoAddonClient.Instance.showGeckoButtons(this, entity);
+    }
+
+    private static final String DBR_VARIANTE = "DbrVariante";
+
+    private static String[] variantesDbr(EntityLivingBase entity) {
+        try {
+            Object r = entity.getClass().getMethod("dbrVariantes").invoke(entity);
+            return r instanceof String[] ? (String[]) r : null;
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private static String varianteDbr(EntityLivingBase entity) {
+        try {
+            Object r = entity.getClass().getMethod("dbrVariante").invoke(entity);
+            return r == null ? "" : r.toString();
+        } catch (Exception e) {
+            return "";
+        }
     }
 
     private boolean isIgnored(String tag) {
@@ -344,6 +376,16 @@ public class GuiCreationScreen extends GuiModelInterface implements ICustomScrol
                 playerdata.clearEntity();
                 updateTexture();
             } catch (Exception ignored) {
+            }
+        }
+
+        if (button.id == 202) {
+            String[] variantes = variantesDbr(playerdata.getEntity(npc));
+            int k = button.getValue();
+            if (variantes != null && k >= 0 && k < variantes.length) {
+                playerdata.extra.setString(DBR_VARIANTE, variantes[k]);
+                playerdata.clearEntity();
+                updateTexture();
             }
         }
 
