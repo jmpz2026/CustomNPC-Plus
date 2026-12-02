@@ -1,7 +1,7 @@
 # Auditoría de seguridad — CustomNPC-Plus
 
 Fecha: 2026-11-05 · Commit: `a3429a4` (rama `fork-1.10.4` del remoto `fork` (jmpz2026). El PC está en `ac87279`, **2 commits por detrás**, limpio: `git pull fork fork-1.10.4`) · Alcance: los 38 commits propios del fork sobre el upstream de KAMKEEL (idioma por jugador, diálogos, perfiles, música, rendimiento). El resto del mod (1 369 clases) es upstream y no se revisó línea a línea.
-Herramientas: revisión manual (skill `dbr-seguridad`)
+Herramientas: revisión manual (skill `comun-seguridad`)
 
 ## Resumen
 
