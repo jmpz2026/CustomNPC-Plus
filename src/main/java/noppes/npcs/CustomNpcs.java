@@ -329,6 +329,7 @@ public class CustomNpcs {
     public void serverstart(FMLServerStartingEvent event) {
         event.registerServerCommand(new CommandNoppes());
         event.registerServerCommand(new CommandKamkeel());
+        event.registerServerCommand(new kamkeel.npcs.command.NpcVerCommand());
         if (ConfigMain.ProfilesEnabled)
             event.registerServerCommand(new CommandProfile());
     }

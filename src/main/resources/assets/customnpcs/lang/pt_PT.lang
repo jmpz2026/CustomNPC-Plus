@@ -1325,3 +1325,5 @@ trail.heart=Coração
 trail.angryvillager=Aldeão Bravo
 trail.happyvillager=Aldeão Feliz
 trail.custom=Personalizado
+npcver.summary=NPCs perto: %s, o servidor te envia %s. Relatorio %s salvo.
+npcver.wait=Espere %s segundos entre relatorios.

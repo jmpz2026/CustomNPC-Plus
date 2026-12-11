@@ -1470,3 +1470,5 @@ trail.heart=Heart
 trail.angryvillager=AngryVillager
 trail.happyvillager=HappyVillager
 trail.custom=Custom
+npcver.summary=NPCs near you: %s, the server sends you %s. Report %s saved.
+npcver.wait=Wait %s seconds between reports.
