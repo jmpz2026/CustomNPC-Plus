@@ -225,6 +225,9 @@ public class DataDisplay {
 
             int[] tempEntityIDList = nbttagcompound.getIntArray("InvisibleToNonPersistentID");
             final int playerID = Minecraft.getMinecraft().thePlayer.getEntityId();
+            // Recomputed on every read: without this reset, setVisibleTo(player, true) never showed the NPC
+            // again to that client until it left and re-entered tracking range (PLAN-npcs-invisibles, H3).
+            isInvisibleToMe = false;
             for (int i : tempEntityIDList) {
                 if (i == playerID) {
                     isInvisibleToMe = true;
